@@ -17,13 +17,21 @@ def post_category():
     data = request.get_json()
     name = data.get('name')
 
+    errors = {}
+
     if not name:
-        return jsonify({'error': 'Name is required'}), 400
+        errors['name'] = 'Name is required'
+
+    if errors:
+        return jsonify({'Success': False,
+                            'message': ' Missing Name fields',
+                            'Validation-error': 'Name is required'}), 400
 
     new_category = Categories(name=name)
     Categories.save(new_category)
 
     return jsonify({
+        'Success': True,
         'id': new_category.id,
         'name': new_category.name
     }), 201

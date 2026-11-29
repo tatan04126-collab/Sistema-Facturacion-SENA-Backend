@@ -18,6 +18,10 @@ class Categories(Base):
         categories = session.query(Categories).all()
         return categories
 
+    def get_by_id(category_id):
+        category = session.query(Categories).filter_by(id=category_id).first()
+        return category
+
     def save(self):
         session.add(self)
         session.commit()

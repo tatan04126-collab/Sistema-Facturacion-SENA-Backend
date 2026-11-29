@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Date
-from src.models import Base
+from src.models import Base, session
 
 
 class Inventories(Base):
@@ -33,3 +33,22 @@ class Inventories(Base):
 
     def __repr__(self):
         return f"<inventory(id={self.id}, name='{self.name}', description='{self.description}', Brand='{self.Brand}', Category='{self.Category}', UnitOfMeasure='{self.UnitOfMeasure}', IVA_Percentage={self.IVA_Percentage}, StockQuantity={self.StockQuantity}, UnitValue={self.UnitValue}, DueDate={self.DueDate}, EntryDate={self.EntryDate}, Category_id={self.Category_id})>"
+
+    def get ():
+        inventories = session.query(Inventories).all()
+        return inventories
+
+    def get_by_id(inventory_id):
+        inventory = session.query(Inventories).filter_by(id=inventory_id).first()
+        return inventory
+
+    def get_by_name(name):
+        inventory = session.query(Inventories).filter_by(name=name).first()
+        return inventory
+
+    def save(self):
+        session.add(self)
+        session.commit()
+
+    def update(self):
+        session.commit()
