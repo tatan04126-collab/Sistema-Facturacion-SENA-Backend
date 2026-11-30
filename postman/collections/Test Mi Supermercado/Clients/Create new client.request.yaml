@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://127.0.0.1:5000/api/v1/Clients
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"IdentificationType\": \"CC\",\r
+
+    \    \"IdentificationNumber\": \"1023456789\",\r
+
+    \    \"Name\": \"Carlos Ramirez\",\r
+
+    \    \"Address\": \"Calle 45 # 20-30\",\r
+
+    \    \"Phone\": \"3001234567\",\r
+
+    \    \"Email\": \"carlos.ramirez@gmail.com\",\r
+
+    \    \"Birthdate\": \"15-06-1998\",\r
+
+    \    \"Age\": 28,\r
+
+    \    \"RegistrationDate\": \"30-11-2026\"\r
+
+    }"
+order: 1119

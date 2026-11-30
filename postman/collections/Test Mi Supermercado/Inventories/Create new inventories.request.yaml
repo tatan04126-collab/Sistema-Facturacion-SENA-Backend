@@ -28,4 +28,8 @@ body:
     \    \"Category_id\": 3\r
 
     }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_102y}}"
 order: 5000

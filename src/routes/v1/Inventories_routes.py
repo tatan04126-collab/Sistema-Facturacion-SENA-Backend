@@ -1,6 +1,7 @@
 from flask import Blueprint, jsonify, request
 from src.models.Inventories import Inventories
 from datetime import datetime
+from src.utils.auth import token_required
 
 
 Inventories_bp = Blueprint('Inventories_v1', __name__, url_prefix = '/api/v1')
@@ -60,6 +61,7 @@ def get_inventory_by_id(inventory_id):
         return jsonify({'message': 'Inventory not found'}), 404
 
 @Inventories_bp.route('/Inventories', methods=['POST'])
+@token_required
 def post_category():
     data = request.get_json()
     name = data.get('name')

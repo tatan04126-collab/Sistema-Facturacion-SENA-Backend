@@ -38,8 +38,8 @@ class Clients(Base):
         client = session.query(Clients).filter_by(id=client_id).first()
         return client
 
-    def get_by_name(name):
-        client = session.query(Clients).filter_by(Name=name).first()
+    def get_by_identification_number(identification_number):
+        client = session.query(Clients).filter_by(IdentificationNumber=identification_number).first()
         return client
 
     def save(self):

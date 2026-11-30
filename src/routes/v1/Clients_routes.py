@@ -75,7 +75,7 @@ def post_client():
     if not IdentificationNumber:
         errors['IdentificationNumber'] = 'IdentificationNumber is required' 
     else:
-        existing_client = Clients.get_by_name(IdentificationNumber)
+        existing_client = Clients.get_by_identification_number(IdentificationNumber)
         if existing_client:
             errors['IdentificationNumber'] = 'IdentificationNumber already exists'
 
@@ -93,6 +93,11 @@ def post_client():
 
     if not Birthdate:
         errors['Birthdate'] = 'Birthdate is required'
+    else: 
+        try:
+            Birthdate = datetime.strptime(Birthdate, '%d-%m-%Y').date()
+        except ValueError:
+            errors['Birthdate'] = 'Birthdate must be in DD-MM-YYYY format'
 
     if not Age:
         errors['Age'] = 'Age is required'
@@ -152,7 +157,7 @@ def update_client(client_id):
     if not IdentificationNumber:
         errors['IdentificationNumber'] = 'IdentificationNumber is required' 
     else:
-        existing_client = Clients.get_by_name(IdentificationNumber)
+        existing_client = Clients.get_by_identification_number(IdentificationNumber)
         if existing_client and existing_client.id != client_id:
             errors['IdentificationNumber'] = 'IdentificationNumber already exists'
 

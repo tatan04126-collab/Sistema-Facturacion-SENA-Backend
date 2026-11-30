@@ -1,0 +1,36 @@
+$kind: http-request
+name: Register User
+url: http://127.0.0.1:5000/api/v1/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"IdentificationType\": \"CC\",\r
+
+    \    \"IdentificationNumber\": \"1023456788\",\r
+
+    \    \"Name\": \"Andres Martinez\",\r
+
+    \    \"Address\": \"Calle 45 # 20-30\",\r
+
+    \    \"Phone\": \"3001234568\",\r
+
+    \    \"Email\": \"andres.martinez@gmail.com\",\r
+
+    \    \"Birthdate\": \"15-06-1998\",\r
+
+    \    \"Age\": 28,\r
+
+    \    \"RegistrationDate\": \"30-11-2026\",\r
+
+    \    \"WithdrawalDate\": null,\r
+
+    \    \"UserStatus\": \"ACTIVE\",\r
+
+    \    \"Role\": \"SELLER\",\r
+
+    \    \"Password\": \"Andres123\"\r
+
+    }"
+order: 1809

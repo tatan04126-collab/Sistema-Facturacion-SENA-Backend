@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://127.0.0.1:5000/api/v1/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \r
+
+    \    \"IdentificationNumber\": \"1023456788\",\r
+
+    \    \"Password\": \"Andres123\"\r
+
+    }"
+order: 2000
