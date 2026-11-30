@@ -1,0 +1,31 @@
+$kind: http-request
+url: http://127.0.0.1:5000/api/v1/Inventories
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Leche entera\",\r
+
+    \    \"description\": \"Leche entera de 1 litro\",\r
+
+    \    \"Brand\": \"Alpina\",\r
+
+    \    \"Category\": \"Lacteos\",\r
+
+    \    \"UnitOfMeasure\": \"Litro\",\r
+
+    \    \"IVA_Percentage\": 19,\r
+
+    \    \"StockQuantity\": 20,\r
+
+    \    \"UnitValue\": 4500,\r
+
+    \    \"DueDate\": \"30-12-2026\",\r
+
+    \    \"EntryDate\": \"29-11-2026\",\r
+
+    \    \"Category_id\": 3\r
+
+    }"
+order: 5000

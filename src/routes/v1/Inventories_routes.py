@@ -3,25 +3,40 @@ from src.models.Inventories import Inventories
 from datetime import datetime
 
 
-Inventories_bp = Blueprint('Inventories', __name__)
+Inventories_bp = Blueprint('Inventories_v1', __name__, url_prefix = '/api/v1')
 
 @Inventories_bp.route('/Inventories', methods=['GET'])
 def get_Inventories():
-    inventories = Inventories.get()
-    return jsonify([{
-        'id': inventory.id,
-        'name': inventory.name,
-        'description': inventory.description,
-        'Brand': inventory.Brand,
-        'Category': inventory.Category,
-        'UnitOfMeasure': inventory.UnitOfMeasure,
-        'IVA_Percentage': inventory.IVA_Percentage,
-        'StockQuantity': inventory.StockQuantity,
-        'UnitValue': inventory.UnitValue,
-        'DueDate': inventory.DueDate,
-        'EntryDate': inventory.EntryDate,
-        'Category_id': inventory.Category_id
-    } for inventory in inventories]) 
+    page = request.args.get('page', default=1, type=int)
+    per_page = request.args.get('per_page', default=10, type=int)
+    inventories, total_inventories = Inventories.get_paginated(page = page, per_page = per_page)
+    total_pages = (total_inventories + per_page - 1) // per_page
+    return jsonify({
+        'data':
+                [{
+                'id': inventory.id,
+                'name': inventory.name,
+                'description': inventory.description,
+                'Brand': inventory.Brand,
+                'Category': inventory.Category,
+                'UnitOfMeasure': inventory.UnitOfMeasure,
+                'IVA_Percentage': inventory.IVA_Percentage,
+                'StockQuantity': inventory.StockQuantity,
+                'UnitValue': inventory.UnitValue,
+                'DueDate': inventory.DueDate,
+                'EntryDate': inventory.EntryDate,
+                'Category_id': inventory.Category_id
+            } for inventory in inventories],
+            'meta': {
+                'page': page,
+                'per_page': per_page,
+                'total_pages': total_pages,                
+                'total_inventories': total_inventories,
+                'has_next': page < total_pages,
+                'has_prev': page > 1
+            }
+        }
+    ),200
 
 @Inventories_bp.route('/Inventories/<int:inventory_id>', methods=['GET'])
 def get_inventory_by_id(inventory_id):

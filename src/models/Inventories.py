@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Date
+from sqlalchemy import Column, Integer, String, Date, func
 from src.models import Base, session
 
 
@@ -34,9 +34,10 @@ class Inventories(Base):
     def __repr__(self):
         return f"<inventory(id={self.id}, name='{self.name}', description='{self.description}', Brand='{self.Brand}', Category='{self.Category}', UnitOfMeasure='{self.UnitOfMeasure}', IVA_Percentage={self.IVA_Percentage}, StockQuantity={self.StockQuantity}, UnitValue={self.UnitValue}, DueDate={self.DueDate}, EntryDate={self.EntryDate}, Category_id={self.Category_id})>"
 
-    def get ():
-        inventories = session.query(Inventories).all()
-        return inventories
+    def get_paginated (page, per_page):
+        total_inventories = session.query(func.count(Inventories.id)).scalar()
+        inventories = session.query(Inventories).offset((page - 1) * per_page).limit(per_page).all()
+        return inventories, total_inventories
 
     def get_by_id(inventory_id):
         inventory = session.query(Inventories).filter_by(id=inventory_id).first()

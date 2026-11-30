@@ -1,20 +1,20 @@
 from flask import Flask
 from src.models import Base,engine
-from src.models.Categories import Categories
-from src.models.Inventories import Inventories
-from src.routes.Categories_routes import Categories_bp
-from src.routes.Inventories_routes import Inventories_bp
+
+from src.routes import register_routes
 
 app = Flask (__name__)
 
-app.register_blueprint(Categories_bp)
-app.register_blueprint(Inventories_bp)
+register_routes(app)
 
 Base.metadata.create_all(engine)
 
 @app.route('/')
-def hello_world():
-    return 'Hello, World!'
+def health():
+    return {
+        'success': True,
+        'message': 'API is running'
+    }
 
 
 

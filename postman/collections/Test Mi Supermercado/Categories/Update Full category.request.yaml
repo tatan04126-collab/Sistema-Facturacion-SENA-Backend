@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://127.0.0.1:5000/api/v1/categories/1
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"name\": \"Frutas\",\r\n}"
+order: 3869
