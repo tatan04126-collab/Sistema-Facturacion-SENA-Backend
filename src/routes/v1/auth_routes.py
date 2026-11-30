@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from src.models.Users import Users
+from src.models.Users import Users, UserStatusE, RoleE
 from src.utils.auth import generate_token
 
 auth_bp = Blueprint('auth', __name__, url_prefix='/api/v1')
@@ -18,7 +18,7 @@ def register():
     RegistrationDate=data.get('RegistrationDate')
     WithdrawalDate=data.get('WithdrawalDate')
     UserStatus=data.get('UserStatus')
-    Role=data.get('Role', 'SELLER')
+    Role=data.get('Role')
     Password=data['Password']
 
     if not IdentificationNumber or not Email or not Name or not Password:
@@ -43,7 +43,7 @@ def register():
         RegistrationDate=RegistrationDate,
         WithdrawalDate=WithdrawalDate,
         UserStatus=UserStatus,
-        Role=Role,
+        Role=RoleE.PENDING.value,
         Password=Password
     )
     new_user.save()

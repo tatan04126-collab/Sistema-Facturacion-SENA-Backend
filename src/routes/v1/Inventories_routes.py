@@ -1,12 +1,15 @@
 from flask import Blueprint, jsonify, request
 from src.models.Inventories import Inventories
+from src.models.Users import Users, UserStatusE, RoleE
 from datetime import datetime
-from src.utils.auth import token_required
+from src.utils.auth import token_required, role_required
 
 
 Inventories_bp = Blueprint('Inventories_v1', __name__, url_prefix = '/api/v1')
 
 @Inventories_bp.route('/Inventories', methods=['GET'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.INVENTORY)
 def get_Inventories():
     page = request.args.get('page', default=1, type=int)
     per_page = request.args.get('per_page', default=10, type=int)
@@ -40,6 +43,8 @@ def get_Inventories():
     ),200
 
 @Inventories_bp.route('/Inventories/<int:inventory_id>', methods=['GET'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.INVENTORY)
 def get_inventory_by_id(inventory_id):
     inventory = Inventories.get_by_id(inventory_id)
     if inventory:
@@ -62,6 +67,7 @@ def get_inventory_by_id(inventory_id):
 
 @Inventories_bp.route('/Inventories', methods=['POST'])
 @token_required
+@role_required(RoleE.ADMIN, RoleE.INVENTORY_1)
 def post_category():
     data = request.get_json()
     name = data.get('name')
@@ -161,6 +167,8 @@ def post_category():
     }), 201
 
 @Inventories_bp.route('/Inventories/<int:inventory_id>', methods=['PUT'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.INVENTORY_1)
 def update_inventory(inventory_id):
     inventory = Inventories.get_by_id(inventory_id)
     if not inventory:

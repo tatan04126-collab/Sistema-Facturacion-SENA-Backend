@@ -1,10 +1,14 @@
 from flask import Blueprint, jsonify, request
 from src.models.Clients import Clients
+from src.models.Users import Users, UserStatusE, RoleE
 from datetime import datetime
+from src.utils.auth import token_required, role_required
 
 Clients_bp = Blueprint('Clients', __name__, url_prefix = '/api/v1')
 
 @Clients_bp.route('/Clients', methods=['GET'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.SELLER_1)
 def get_Clients():
     page = request.args.get('page', default=1, type=int)
     per_page = request.args.get('per_page', default=10, type=int)
@@ -36,6 +40,8 @@ def get_Clients():
     ),200
 
 @Clients_bp.route('/Clients/<int:client_id>', methods=['GET'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.SELLER_1)
 def get_client_by_id(client_id):
     client = Clients.get_by_id(client_id)
     if client:
@@ -55,6 +61,8 @@ def get_client_by_id(client_id):
         return jsonify({'message': 'Client not found'}), 404
     
 @Clients_bp.route('/Clients', methods=['POST'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.SELLER_1)
 def post_client():
     data = request.get_json()
     IdentificationType = data.get('IdentificationType')
@@ -133,6 +141,8 @@ def post_client():
     }), 201
 
 @Clients_bp.route('/Clients/<int:client_id>', methods=['PUT'])
+@token_required
+@role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.SELLER_1)
 def update_client(client_id):
     client = Clients.get_by_id(client_id)
     if not client:

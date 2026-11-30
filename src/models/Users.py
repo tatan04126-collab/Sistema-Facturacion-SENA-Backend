@@ -3,10 +3,18 @@ from src.models import Base, session
 from werkzeug.security import generate_password_hash, check_password_hash
 import enum
 
-class Role(str,enum.Enum):
+class RoleE(str,enum.Enum):
     ADMIN = "ADMIN"
     SELLER = "SELLER"
+    SELLER_1 = "SELLER_1"
     INVENTORY = "INVENTORY"
+    INVENTORY_1 = "INVENTORY_1"
+    PENDING = "PENDING"
+
+class UserStatusE(str,enum.Enum):
+    ACTIVE = "ACTIVE"
+    INACTIVE = "INACTIVE"
+    SUSPENDED = "SUSPENDED"
 
 class Users(Base):
     __tablename__ = 'users'
@@ -22,11 +30,11 @@ class Users(Base):
     Age = Column(Integer, nullable=True)
     RegistrationDate = Column(Date, nullable=False)
     WithdrawalDate = Column(Date, nullable=True)
-    UserStatus = Column(String(10), nullable=True)
-    Role = Column(String(30), nullable=True)
+    UserStatus = Column(String(10), nullable=False)
+    Role = Column(String(30), nullable=False)
     Password_hash = Column(String(255), nullable=False)
 
-    def __init__(self, IdentificationType, IdentificationNumber, Name, Address=None, Phone=None, Email=None, Birthdate=None, Age=None, RegistrationDate=None, WithdrawalDate=None, UserStatus=None, Role=None, Password=None):
+    def __init__(self, IdentificationType, IdentificationNumber, Name, Address=None, Phone=None, Email=None, Birthdate=None, Age=None, RegistrationDate=None, WithdrawalDate=None, UserStatus= UserStatusE.ACTIVE.value, Role= RoleE.PENDING.value, Password=None):
         self.IdentificationType = IdentificationType
         self.IdentificationNumber = IdentificationNumber
         self.Name = Name

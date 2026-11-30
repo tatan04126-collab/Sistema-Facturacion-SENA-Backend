@@ -1,10 +1,14 @@
 from flask import Blueprint, jsonify, request
 from src.models.Categories import Categories
+from src.models.Users import Users, UserStatusE, RoleE
+from src.utils.auth import token_required, role_required
 
 
 Categories_bp = Blueprint('Categories_v1', __name__, url_prefix='/api/v1')
 
 @Categories_bp.route('/categories', methods=['GET'])
+@token_required
+@role_required(RoleE.ADMIN)
 def get_categories():
     page = request.args.get('page', default=1, type=int)
     per_page = request.args.get('per_page', default=10, type=int)
@@ -28,6 +32,8 @@ def get_categories():
     ),200
 
 @Categories_bp.route('/categories/<int:category_id>', methods=['GET'])
+@token_required
+@role_required(RoleE.ADMIN)
 def get_category_by_id(category_id):
     category = Categories.get_by_id(category_id)
     if category:
@@ -39,6 +45,8 @@ def get_category_by_id(category_id):
         return jsonify({'message': 'Category not found'}), 404
 
 @Categories_bp.route('/categories', methods=['POST'])
+@token_required
+@role_required(RoleE.ADMIN)
 def post_category():
     data = request.get_json()
     name = data.get('name')
@@ -67,6 +75,8 @@ def post_category():
     }), 201
 
 @Categories_bp.route('/categories/<int:category_id>', methods=['PUT'])
+@token_required
+@role_required(RoleE.ADMIN)
 def update_category(category_id):
     category = Categories.get_by_id(category_id)
     if not category:
