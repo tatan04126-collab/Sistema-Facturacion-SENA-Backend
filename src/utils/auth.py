@@ -69,7 +69,7 @@ def role_required(*roles):
 
             if current_user.Role not in allowed_roles:
                 return jsonify({'success': False,
-                                 'message': 'You do not have permission to perfom this action'}), 403
+                                 'message': 'You do not have permission to perform this action'}), 403
 
             return f(*args, **kwargs)
             
