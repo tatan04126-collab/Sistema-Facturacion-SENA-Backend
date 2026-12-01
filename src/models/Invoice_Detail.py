@@ -37,7 +37,7 @@ class InvoiceDetail(Base):
         return invoice
 
     def get_by_invoice_id(invoice_id):
-        invoice_details = session.query(InvoiceDetail).filter_by(InvoiceID=invoice_id).first()
+        invoice_details = session.query(InvoiceDetail).filter_by(InvoiceID=invoice_id).all()
         return invoice_details
 
     def save(self):

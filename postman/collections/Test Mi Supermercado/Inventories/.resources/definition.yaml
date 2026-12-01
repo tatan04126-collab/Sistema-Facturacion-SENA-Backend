@@ -1,2 +1,8 @@
 $kind: collection
+auth:
+  - id: de046803-d08c-4efa-92bd-a0a2c4afb652
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{json_web_token_0rto}}"
 order: 2000

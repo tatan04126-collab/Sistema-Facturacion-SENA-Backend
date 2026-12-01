@@ -8,4 +8,8 @@ queryParams:
 body:
   type: json
   content: ""
+auth:
+  type: inherit
+  credentials:
+    id: 5e4fdf6f-a21b-4ce2-b44b-6dfec43a058c
 order: 2000

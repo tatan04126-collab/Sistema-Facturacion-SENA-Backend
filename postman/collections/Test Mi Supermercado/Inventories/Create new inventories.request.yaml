@@ -5,23 +5,23 @@ body:
   type: json
   content: "{\r
 
-    \    \"name\": \"Leche entera\",\r
+    \    \"name\": \"Frijol\",\r
 
-    \    \"description\": \"Leche entera de 1 litro\",\r
+    \    \"description\": \"Frijol rojo seco\",\r
 
-    \    \"Brand\": \"Alpina\",\r
+    \    \"Brand\": \"Diana\",\r
 
-    \    \"Category\": \"Lacteos\",\r
+    \    \"Category\": \"Granos\",\r
 
-    \    \"UnitOfMeasure\": \"Litro\",\r
+    \    \"UnitOfMeasure\": \"Kilogramo\",\r
 
-    \    \"IVA_Percentage\": 19,\r
+    \    \"IVA_Percentage\": 0,\r
 
     \    \"StockQuantity\": 20,\r
 
-    \    \"UnitValue\": 4500,\r
+    \    \"UnitValue\": 6500,\r
 
-    \    \"DueDate\": \"30-12-2026\",\r
+    \    \"DueDate\": \"30-12-2027\",\r
 
     \    \"EntryDate\": \"29-11-2026\",\r
 
@@ -31,5 +31,5 @@ body:
 auth:
   type: bearer
   credentials:
-    token: "{{json_web_token_102y}}"
+    token: "{{token}}"
 order: 5000

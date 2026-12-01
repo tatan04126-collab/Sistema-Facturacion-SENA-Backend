@@ -1,0 +1,31 @@
+$kind: http-request
+url: http://127.0.0.1:5000/api/v1/Invoices/2
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"Clients_Id\": 1,\r
+
+    \    \"Products\": [\r
+
+    \        {\r
+
+    \            \"ProductID\": 1,\r
+
+    \            \"ProductQuantity\": 4\r
+
+    \        },\r
+
+    \        {\r
+
+    \            \"ProductID\": 4,\r
+
+    \            \"ProductQuantity\": 2\r
+
+    \        }\r
+
+    \    ]\r
+
+    }"
+order: 3332

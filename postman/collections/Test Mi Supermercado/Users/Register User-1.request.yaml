@@ -8,17 +8,17 @@ body:
 
     \    \"IdentificationType\": \"CC\",\r
 
-    \    \"IdentificationNumber\": \"1023456788\",\r
+    \    \"IdentificationNumber\": \"1002624011\",\r
 
-    \    \"Name\": \"Andres Martinez\",\r
+    \    \"Name\": \"Yuri Reina\",\r
 
     \    \"Address\": \"Calle 45 # 20-30\",\r
 
-    \    \"Phone\": \"3001234568\",\r
+    \    \"Phone\": \"3213408754\",\r
 
     \    \"Email\": \"andres.martinez@gmail.com\",\r
 
-    \    \"Birthdate\": \"15-06-1998\",\r
+    \    \"Birthdate\": \"12-04-2000\",\r
 
     \    \"Age\": 28,\r
 
@@ -28,9 +28,9 @@ body:
 
     \    \"UserStatus\": \"ACTIVE\",\r
 
-    \    \"Role\": \"SELLER\",\r
+    \    \"Role\": \"ADMIN\",\r
 
-    \    \"Password\": \"Andres123\"\r
+    \    \"Password\": \"Tatan04126\"\r
 
     }"
 order: 1809

@@ -17,7 +17,7 @@ body:
 
     \    \"IVA_Percentage\": 19,\r
 
-    \    \"StockQuantity\": 20,\r
+    \    \"StockQuantity\": 50,\r
 
     \    \"UnitValue\": 4500,\r
 
@@ -28,4 +28,8 @@ body:
     \    \"Category_id\": 5\r
 
     }"
+auth:
+  type: inherit
+  credentials:
+    id: 5e4fdf6f-a21b-4ce2-b44b-6dfec43a058c
 order: 3869

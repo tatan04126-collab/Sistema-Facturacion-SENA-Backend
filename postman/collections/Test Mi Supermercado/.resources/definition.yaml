@@ -1,5 +1,12 @@
 $kind: collection
 variables:
-  - key: json_web_token_102y
-    secret: true
-    disabled: false
+  token: ""
+  current_user: ""
+  current_role: ""
+  current_user_id: ""
+auth:
+  - id: 5e4fdf6f-a21b-4ce2-b44b-6dfec43a058c
+    type: bearer
+    name: Bearer Token
+    credentials:
+      token: "{{token}}"

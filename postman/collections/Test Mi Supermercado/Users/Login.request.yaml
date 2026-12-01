@@ -7,9 +7,69 @@ body:
 
     \r
 
-    \    \"IdentificationNumber\": \"1023456788\",\r
+    \    \"IdentificationNumber\": \"1000791680\",\r
 
-    \    \"Password\": \"Andres123\"\r
+    \    \"Password\": \"Tatan04126\"\r
 
     }"
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      const response = pm.response.json();\r
+
+      \r
+
+      // Comprobar si el login fue exitoso\r
+
+      if (pm.response.code === 200 && response.access_token) {\r
+
+      \r
+
+      \    // Guardar el token JWT\r
+
+      \    pm.collectionVariables.set(\"token\", response.access_token);\r
+
+      \r
+
+      \    // Guardar información del usuario\r
+
+      \    pm.collectionVariables.set(\"current_user\", response.user.Name);\r
+
+      \    pm.collectionVariables.set(\"current_role\", response.user.role);\r
+
+      \    pm.collectionVariables.set(\"current_user_id\", response.user.id);\r
+
+      \r
+
+      \    console.log(\"Login exitoso\");\r
+
+      \    console.log(\"Usuario:\", response.user.Name);\r
+
+      \    console.log(\"Rol:\", response.user.role);\r
+
+      \    console.log(\"Token guardado correctamente\");\r
+
+      \r
+
+      } else {\r
+
+      \r
+
+      \    // Limpiar las variables si el login falla\r
+
+      \    pm.collectionVariables.unset(\"token\");\r
+
+      \    pm.collectionVariables.unset(\"current_user\");\r
+
+      \    pm.collectionVariables.unset(\"current_role\");\r
+
+      \    pm.collectionVariables.unset(\"current_user_id\");\r
+
+      \r
+
+      \    console.log(\"No se pudo iniciar sesión\");\r
+
+      }\r\n"
+    language: text/javascript
 order: 2000

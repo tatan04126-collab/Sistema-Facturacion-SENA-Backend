@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://127.0.0.1:5000/api/v1/users/1/role
+method: PUT
+body:
+  type: json
+  content: "{\r\n    \"role\": \"SELLER_1\"\r\n}"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0cba}}"
+order: 3000
