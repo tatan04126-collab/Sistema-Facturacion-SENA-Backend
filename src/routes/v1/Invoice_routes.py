@@ -1,7 +1,7 @@
 # Importa las herramientas de Flask para crear rutas, recibir peticiones, devolver JSON y acceder al usuario autenticado.
 from flask import Blueprint, jsonify, request, g
 # Se utiliza para registrar la fecha y hora y generar el número de factura.
-from datetime import datetime 
+import datetime as dt
 # Se utiliza para realizar cálculos monetarios con precisión decimal.
 from decimal import Decimal 
 
@@ -61,7 +61,7 @@ def get_invoices():
         }
     ),200
 
-# GET por ID: permite consultar una factura específica.
+
 @Invoice_bp.route('/Invoices/<int:invoice_id>', methods=['GET'])
 @token_required
 @role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.SELLER_1)
@@ -86,7 +86,7 @@ def get_invoice(invoice_id):
     else:
         return jsonify({'success': False, 'message': 'Invoice not found!'}), 404
 
-# POST: crea una factura nueva, sus detalles y actualiza el inventario.
+
 @Invoice_bp.route('/Invoices', methods=['POST'])
 @token_required
 @role_required(RoleE.ADMIN, RoleE.SELLER, RoleE.SELLER_1)
@@ -191,21 +191,22 @@ def create_invoice():
         TaxID = '900123456-1'
         CompanyNumber = '123456789' 
 
-        InvoiceNumber = f'FAC-{datetime.now().strftime("%Y%m%d%H%M%S%f")}'
+        InvoiceNumber = f'FAC-{dt.datetime.now().strftime("%Y%m%d%H%M%S%f")}'
 
         new_invoice = Invoice(
-            InvoiceNumber=InvoiceNumber,
-            InvoiceDate=datetime.now(),
-            TaxID=TaxID,
-            CompanyNumber=CompanyNumber,
-            UserName=UserName,
-            CustomerName=ClientName,
-            TotalItems=Total_items,
-            IVA=Total_IVA,
-            TotalAmount=Subtotal + Total_IVA,
-            Clients_Id=Clients_Id,
-            Users_Id=Users_Id
-        )    
+        Clients_Id=Clients_Id,
+        Users_Id=Users_Id
+        )
+
+        new_invoice.InvoiceNumber = InvoiceNumber
+        new_invoice.InvoiceDate = dt.datetime.now()
+        new_invoice.TaxID = TaxID
+        new_invoice.CompanyNumber = CompanyNumber
+        new_invoice.UserName = UserName
+        new_invoice.CustomerName = ClientName
+        new_invoice.TotalItems = Total_items
+        new_invoice.IVA = Total_IVA
+        new_invoice.TotalAmount = Subtotal + Total_IVA  
 
         session.add(new_invoice)
         session.flush()
@@ -240,6 +241,8 @@ def create_invoice():
         }), 201
 
     except Exception as errors:
+        import traceback
+        traceback.print_exc()
         session.rollback()
         return jsonify({'success': False,
                          'message': 'An error occurred while creating the invoice.', 'error': str(errors)}), 500

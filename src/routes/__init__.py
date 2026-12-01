@@ -8,6 +8,9 @@ from src.routes.v1.InvoiceDetail_routes import invoice_detail_bp
 
 
 
+
+
+
 def register_routes (app):
     app.register_blueprint(Categories_bp)
     app.register_blueprint(Inventories_bp)

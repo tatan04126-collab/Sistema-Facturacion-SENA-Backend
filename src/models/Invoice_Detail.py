@@ -15,6 +15,7 @@ class InvoiceDetail(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), onupdate=func.now())
 
+
     def __init__(self, InvoiceID, ProductID, ProductName, UnitValue, ProductQuantity, IVAPercentage, TotalAmount):
         self.InvoiceID = InvoiceID
         self.ProductID = ProductID
@@ -25,7 +26,7 @@ class InvoiceDetail(Base):
         self.TotalAmount = TotalAmount
 
     def __repr__(self):
-        return f"<InvoiceDetail(id={self.id}, InvoiceID={self.InvoiceID}, ProductID={self.ProductID}, ProductName='{self.ProductName}', UnitValue={self.UnitValue}, ProductQuantity={self.ProductQuantity}, IVAPercentage={self.IVAPercentage}, TotalAmount={self.TotalAmount})>"
+        return f"<InvoiceDetail {self.id}>"
 
     def get_paginated (page, per_page):
         total_invoices_Detail = session.query(func.count(InvoiceDetail.id)).scalar()
@@ -40,9 +41,19 @@ class InvoiceDetail(Base):
         invoice_details = session.query(InvoiceDetail).filter_by(InvoiceID=invoice_id).all()
         return invoice_details
 
+    def get_by_invoice_and_product(invoice_id, product_id):
+        return session.query(InvoiceDetail).filter_by(
+            InvoiceID=invoice_id,
+            ProductID=product_id
+        ).first()
+
     def save(self):
         session.add(self)
         session.commit()
 
     def update(self):
+        session.commit()
+
+    def delete(self):
+        session.delete(self)
         session.commit()
