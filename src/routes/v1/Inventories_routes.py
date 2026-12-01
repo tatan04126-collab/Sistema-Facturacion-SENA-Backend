@@ -106,7 +106,7 @@ def post_category():
     if IVA_Percentage is None:
         errors['IVA_Percentage'] = 'IVA Percentage is required'
 
-    if not StockQuantity:
+    if StockQuantity is None:
         errors['StockQuantity'] = 'Stock Quantity is required'
     else:
         try:
@@ -116,7 +116,7 @@ def post_category():
         except ValueError:
             errors['StockQuantity'] = 'Stock Quantity must be a number'
 
-    if not UnitValue:
+    if UnitValue is None:
         errors['UnitValue'] = 'Unit Value is required'
     else:
         try:
@@ -207,7 +207,7 @@ def update_inventory(inventory_id):
     if IVA_Percentage is None:
         errors['IVA_Percentage'] = 'IVA Percentage is required'
 
-    if not StockQuantity:
+    if StockQuantity is None:
         errors['StockQuantity'] = 'Stock Quantity is required'
     else:
         try:
@@ -217,7 +217,7 @@ def update_inventory(inventory_id):
         except ValueError:
             errors['StockQuantity'] = 'Stock Quantity must be a number'
 
-    if not UnitValue:
+    if UnitValue is None:
         errors['UnitValue'] = 'Unit Value is required'
     else:
         try:
