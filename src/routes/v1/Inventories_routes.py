@@ -103,7 +103,7 @@ def post_category():
     if not UnitOfMeasure:
         errors['UnitOfMeasure'] = 'Unit of Measure is required'
 
-    if not IVA_Percentage:
+    if IVA_Percentage is None:
         errors['IVA_Percentage'] = 'IVA Percentage is required'
 
     if not StockQuantity:
@@ -204,7 +204,7 @@ def update_inventory(inventory_id):
     if not UnitOfMeasure:
         errors['UnitOfMeasure'] = 'Unit of Measure is required'
 
-    if not IVA_Percentage:
+    if IVA_Percentage is None:
         errors['IVA_Percentage'] = 'IVA Percentage is required'
 
     if not StockQuantity:
