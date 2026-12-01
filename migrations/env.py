@@ -8,6 +8,12 @@ from alembic import context
 from src.models import Base
 from src.models.Categories import Categories
 from src.models.Inventories import Inventories
+from src.models.Clients import Clients
+from src.models.Invoice import Invoice
+from src.models.Invoice_Detail import InvoiceDetail
+from src.models.Users import Users
+
+
 
 
 # this is the Alembic Config object, which provides

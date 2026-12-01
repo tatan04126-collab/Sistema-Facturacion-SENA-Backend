@@ -5,27 +5,13 @@ body:
   type: json
   content: "{\r
 
-    \    \"name\": \"Frijol\",\r
+    \    \"name\": \"Bolsa ecologica\",\r
 
-    \    \"description\": \"Frijol rojo seco\",\r
+    \    \"UnitValue\": 0,\r
 
-    \    \"Brand\": \"Diana\",\r
+    \    \"StockQuantity\": 100,\r
 
-    \    \"Category\": \"Granos\",\r
-
-    \    \"UnitOfMeasure\": \"Kilogramo\",\r
-
-    \    \"IVA_Percentage\": 0,\r
-
-    \    \"StockQuantity\": 20,\r
-
-    \    \"UnitValue\": 6500,\r
-
-    \    \"DueDate\": \"30-12-2027\",\r
-
-    \    \"EntryDate\": \"29-11-2026\",\r
-
-    \    \"Category_id\": 3\r
+    \    \"Category_id\": 1\r
 
     }"
 auth:

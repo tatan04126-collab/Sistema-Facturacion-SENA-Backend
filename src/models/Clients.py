@@ -1,5 +1,16 @@
 from sqlalchemy import Column, Integer, String, Date, func
 from src.models import Base, session
+import enum
+
+class IdentificationTypeE (str, enum.Enum):
+    CC = 'CC'
+    CE = 'CE'
+    NIT = 'NIT'
+
+class ClientStatusE(str,enum.Enum):
+    ACTIVE = "ACTIVE"
+    INACTIVE = "INACTIVE"
+    SUSPENDED = "SUSPENDED"
 
 class Clients(Base):
     __tablename__ = 'Clients'
@@ -8,14 +19,15 @@ class Clients(Base):
     IdentificationType = Column(String(5), nullable=False)
     IdentificationNumber = Column(String(45), nullable=False)
     Name = Column(String(55), nullable=False)
-    Address = Column(String(45), nullable=True)
-    Phone = Column(String(25), nullable=True)
-    Email = Column(String(45), nullable=True)
+    Address = Column(String(45), nullable=False)
+    Phone = Column(String(25), nullable=False)
+    Email = Column(String(45), nullable=False)
     Birthdate = Column(Date, nullable=True)
     Age = Column(Integer, nullable=True)
     RegistrationDate = Column(Date, nullable=False)
+    ClientStatus = Column(String(10), nullable=False)
 
-    def __init__(self, IdentificationType, IdentificationNumber, Name, Address=None, Phone=None, Email=None, Birthdate=None, Age=None, RegistrationDate=None):
+    def __init__(self, IdentificationType, IdentificationNumber, Name, Address, Phone, Email, Birthdate=None, Age=None, RegistrationDate=None, ClientStatus= ClientStatusE.ACTIVE.value):
         self.IdentificationType = IdentificationType
         self.IdentificationNumber = IdentificationNumber
         self.Name = Name
@@ -25,9 +37,10 @@ class Clients(Base):
         self.Birthdate = Birthdate
         self.Age = Age
         self.RegistrationDate = RegistrationDate
+        self.ClientStatus = ClientStatus
 
     def __repr__(self):
-        return f"<Client(id={self.id}, IdentificationType='{self.IdentificationType}', IdentificationNumber='{self.IdentificationNumber}', Name='{self.Name}', Address='{self.Address}', Phone='{self.Phone}', Email='{self.Email}', Birthdate={self.Birthdate}, Age={self.Age}, RegistrationDate={self.RegistrationDate})>"
+        return f"<Client(id={self.id}, IdentificationType='{self.IdentificationType}', IdentificationNumber='{self.IdentificationNumber}', Name='{self.Name}', Address='{self.Address}', Phone='{self.Phone}', Email='{self.Email}', Birthdate={self.Birthdate}, Age={self.Age}, RegistrationDate={self.RegistrationDate}, ClientStatus='{self.ClientStatus}')>"
 
     def get_paginated(page, per_page):
         total_clients = session.query(func.count(Clients.id)).scalar()

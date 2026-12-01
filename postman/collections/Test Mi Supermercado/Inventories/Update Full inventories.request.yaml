@@ -5,27 +5,13 @@ body:
   type: json
   content: "{\r
 
-    \    \"name\": \"Leche entera\",\r
+    \    \"name\": \"Nombre de otro producto\",\r
 
-    \    \"description\": \"Leche entera de 1 litro\",\r
+    \    \"UnitValue\": -500,\r
 
-    \    \"Brand\": \"Alpina\",\r
+    \    \"StockQuantity\": -10,\r
 
-    \    \"Category\": \"Lacteos\",\r
-
-    \    \"UnitOfMeasure\": \"Litro\",\r
-
-    \    \"IVA_Percentage\": 19,\r
-
-    \    \"StockQuantity\": 50,\r
-
-    \    \"UnitValue\": 4500,\r
-
-    \    \"DueDate\": \"30-12-2026\",\r
-
-    \    \"EntryDate\": \"29-11-2026\",\r
-
-    \    \"Category_id\": 5\r
+    \    \"Category_id\": 999\r
 
     }"
 auth:

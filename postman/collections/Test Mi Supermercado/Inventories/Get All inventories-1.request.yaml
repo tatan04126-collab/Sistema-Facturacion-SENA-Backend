@@ -1,10 +1,10 @@
 $kind: http-request
 name: Get All inventories
-url: http://127.0.0.1:5000/api/v1/Inventories?page=1&per_page=2
+url: http://127.0.0.1:5000/api/v1/Inventories?page=1&per_page=10
 method: GET
 queryParams:
   page: "1"
-  per_page: "2"
+  per_page: "10"
 body:
   type: json
   content: ""
